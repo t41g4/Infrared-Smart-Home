@@ -1,7 +1,7 @@
 # 構成図
 
 MVP（Sinric Pro使用）の構成。決定の理由は [decisions.md](decisions.md) を参照。
-点線は、常時ではない通信や未決定の部分を表す。
+点線は、常時ではない通信を表す。
 
 ```mermaid
 flowchart LR
@@ -20,7 +20,7 @@ flowchart LR
     tx["赤外線LED<br/>＋トランジスタ"]
     rx["赤外線受信モジュール"]
     radar["人感センサー<br/>LD2410C"]
-    lux["照度センサー<br/>（種類は未定）"]
+    lux["照度センサー<br/>BH1750"]
   end
 
   light["照明"]
@@ -38,7 +38,7 @@ flowchart LR
   esp -- "GPIO（38kHz）" --> tx
   rx -- GPIO入力 --> esp
   radar -- "OUTピン（GPIO）／UART" --> esp
-  lux -. "I2C（BH1750）／アナログ（CdS）" .-> esp
+  lux -- I2C --> esp
   remote -. "赤外線（信号の読み取り時のみ）" .-> rx
 
   tx -. "赤外線（読み取った信号）" .-> light
@@ -57,16 +57,17 @@ flowchart LR
 | ESP32 → 赤外線LED | GPIO出力（38kHzで点滅）。トランジスタで電流を増やす |
 | 赤外線受信モジュール → ESP32 | GPIO入力 |
 | 人感センサー（LD2410C） → ESP32 | 最初はOUTピン（GPIO入力）。詳しく設定するときはUART（256000bps） |
-| 照度センサー → ESP32 | 未定。BH1750ならI2C、CdSならアナログ入力（GPIO32〜39） |
+| 照度センサー（BH1750） → ESP32 | I2C（SDA：GPIO21、SCL：GPIO22）。温湿度計を追加するときは同じ線を共有する |
 | 赤外線LED → 照明・エアコン | 赤外線 |
 
 ## 電源
 
 - USB電源アダプタ（5V）からESP32に給電する。
 - LD2410Cは5Vが必要なので、ESP32の5Vピン（VIN）から取る。
-- そのほかのセンサーは、ESP32の3.3Vから取る。
+- BH1750と赤外線受信モジュールは、ESP32の3.3Vから取る。
 
 ## MVPの後の構成（予定）
 
 - スマホのブラウザから使う学習画面を追加する（ESP32がWebページを表示する）。
 - Sinric Proクラウドを、AWS（Lambda、IoT Core）に置き換える。
+- 温湿度計を追加する（I2C方式なら、BH1750と同じ線につなぐ）。
