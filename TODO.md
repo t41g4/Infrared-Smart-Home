@@ -11,9 +11,9 @@
 | 01 | 要件メモ | [docs/requirements.md](docs/requirements.md) | 完了 |
 | 02 | 構成図 | [docs/architecture.md](docs/architecture.md) | 完了 |
 | 03 | 部品表（BOM） | [docs/bom.md](docs/bom.md) | 作成済み（2026-11-16 購入） |
-| 04 | 回路図・配線図 | docs/circuit.png | 未着手 ← 次はここ |
-| 05 | ピンアサイン表 | docs/pins.md | 未着手 |
-| 06 | 秘密情報の管理 | secrets.h.example | 未着手 |
+| 04 | 回路図・配線図 | [docs/circuit.md](docs/circuit.md) | 作成済み（組み立て後に配線写真を追加） |
+| 05 | ピンアサイン表 | [docs/pins.md](docs/pins.md) | 作成済み（コードの定数名は実装時に合わせる） |
+| 06 | 秘密情報の管理 | secrets.h.example | 未着手 ← 次はここ |
 | 07 | README（骨組み） | README.md | 未着手 |
 | 08 | TODO／Issue | GitHub Issues | 未着手 |
 | 09 | ハマりログ | docs/troubleshooting.md | 未着手 |
@@ -56,19 +56,19 @@
 ## Phase 2 配線・環境づくり
 
 ### 04 回路図・配線図
-`docs/circuit.png`　配線しながら書く。組み終わってからでは思い出せない。
+`docs/circuit.md`（図は `docs/circuit/schematic.svg`）　配線しながら書く。組み終わってからでは思い出せない。
 
-- [ ] 赤外線LEDの駆動回路を書く（トランジスタ、抵抗値、LED2個の向き）
-- [ ] 赤外線受信モジュールの接続を書く（3.3V給電）
-- [ ] LD2410Cの接続を書く（5V給電、OUTピン）
-- [ ] BH1750の接続を書く（I2C、3.3V給電）
+- [x] 赤外線LEDの駆動回路を書く（トランジスタ、抵抗値、LED2個の向き）
+- [x] 赤外線受信モジュールの接続を書く（3.3V給電）
+- [x] LD2410Cの接続を書く（5V給電、OUTピン）
+- [x] BH1750の接続を書く（I2C、3.3V給電）
 - [ ] 実物の配線写真も撮って残す
 
 ### 05 ピンアサイン表
 `docs/pins.md`　回路図と同時に作る。コードとの対応表になる。
 
-- [ ] GPIO番号と用途を表にする（I2CはSDA：GPIO21、SCL：GPIO22）
-- [ ] 避けるピンをメモする（GPIO34〜39は入力専用、0/2/12/15は起動時に影響するストラッピングピン）
+- [x] GPIO番号と用途を表にする（I2CはSDA：GPIO21、SCL：GPIO22）
+- [x] 避けるピンをメモする（GPIO34〜39は入力専用、0/2/12/15は起動時に影響するストラッピングピン）
 - [ ] コード内のピン定数名と表を一致させる
 
 ### 06 秘密情報の管理（あると助かる）
