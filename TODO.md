@@ -10,7 +10,7 @@
 |---|---|---|---|
 | 01 | 要件メモ | [docs/requirements.md](docs/requirements.md) | 完了 |
 | 02 | 構成図 | [docs/architecture.md](docs/architecture.md) | 完了 |
-| 03 | 部品表（BOM） | [docs/bom.md](docs/bom.md) | 作成済み（購入後に価格を記入） |
+| 03 | 部品表（BOM） | [docs/bom.md](docs/bom.md) | 作成済み（2026-11-16 購入） |
 | 04 | 回路図・配線図 | docs/circuit.png | 未着手 ← 次はここ |
 | 05 | ピンアサイン表 | docs/pins.md | 未着手 |
 | 06 | 秘密情報の管理 | secrets.h.example | 未着手 |
@@ -51,7 +51,7 @@
 - [x] 部品名と型番を書く
 - [x] 個数、価格の目安、購入先を書く
 - [x] 手持ちの部品と要購入の部品を区別する
-- [ ] 購入したら、実際の価格と購入日を記入する
+- [x] 購入したら、実際の価格と購入日を記入する
 
 ## Phase 2 配線・環境づくり
 
