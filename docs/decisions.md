@@ -118,6 +118,33 @@
 
 ---
 
+## ADR-005 開発環境
+
+- 日付：2026-11-23
+- 状態：決定
+
+### 選択肢
+| 環境 | 良い点 | 弱点 |
+|---|---|---|
+| Arduino IDE | インストールしてすぐ使える。初心者向けの情報が多い | ライブラリのバージョンを手で記録する必要がある。PCごとに入れ直しが必要。コード補完が最低限 |
+| PlatformIO（公式） | `platformio.ini`にライブラリのバージョンを書けば、設定ファイル自体が記録になる。VS Codeの機能を使える | 公式のESP32用プラットフォームはESP32 Arduino core 3.xに対応していない |
+| pioarduino | PlatformIOの派生版で、使い方はほぼ同じ。ESP32 Arduino core 3.xに対応 | コミュニティによる保守。公式のPlatformIO IDE拡張機能とは同時に入れられない |
+
+### 決定
+- **VS Code＋pioarduino** を使う。手順は [development.md](development.md)。
+
+### 理由
+- 「半年後の自分が同じ環境を再現できること」を重視する。`platformio.ini`をGitに入れておけば、環境そのものを記録できる。
+- SinricProのライブラリはESP32 Arduino core 3.xを前提にしているため、core 3.xに対応していない公式のPlatformIOではなく、pioarduinoを選ぶ。
+- IRremoteESP8266は2.9.0（2026-01）でESP32 core 3.xに対応した。
+
+### 影響
+- リポジトリの一番上をPlatformIOのプロジェクトにする。`secrets.h.example`を`include/`に移した。
+- `.gitignore`から`lib/`の除外を外し、`.pio/`を除外した。
+- 公式のPlatformIOがcore 3.xに対応したら、`platformio.ini`の`platform`の行を書き換えるだけで移れる。インストールするときに、最新の対応状況を確認する。
+
+---
+
 ## 未決定
 
 - 温湿度計の用途と種類（MVPの後に決める）。I2C方式を選べば、BH1750と同じ線を共有できる。
