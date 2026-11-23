@@ -13,8 +13,8 @@
 | 03 | 部品表（BOM） | [docs/bom.md](docs/bom.md) | 作成済み（2026-11-16 購入） |
 | 04 | 回路図・配線図 | [docs/circuit.md](docs/circuit.md) | 作成済み（組み立て後に配線写真を追加） |
 | 05 | ピンアサイン表 | [docs/pins.md](docs/pins.md) | 作成済み（コードの定数名は実装時に合わせる） |
-| 06 | 秘密情報の管理 | secrets.h.example | 未着手 ← 次はここ |
-| 07 | README（骨組み） | README.md | 未着手 |
+| 06 | 秘密情報の管理 | [secrets.h.example](secrets.h.example) | 完了（本物の secrets.h は各自のPCで作る） |
+| 07 | README（骨組み） | README.md | 未着手 ← 次はここ |
 | 08 | TODO／Issue | GitHub Issues | 未着手 |
 | 09 | ハマりログ | docs/troubleshooting.md | 未着手 |
 | 10 | 赤外線コード一覧 | docs/ir-codes.md | 未着手 |
@@ -74,10 +74,10 @@
 ### 06 秘密情報の管理（あると助かる）
 `secrets.h.example`　Wi-Fi接続やSinric Proのコードを書く前に。一度コミットした秘密情報は履歴から消すのが大変。
 
-- [ ] Wi-FiのSSIDとパスワード、Sinric ProのApp KeyとApp Secretを別ファイル（secrets.h）に分ける
-- [ ] secrets.h を .gitignore に追加する
-- [ ] 値を空にした secrets.h.example をコミットする
-- [ ] docs/security.md の「認証情報の漏えい」の状態を更新する
+- [x] Wi-FiのSSIDとパスワード、Sinric ProのApp KeyとApp Secretを別ファイル（secrets.h）に分ける
+- [x] secrets.h を .gitignore に追加する
+- [x] 値を空にした secrets.h.example をコミットする
+- [x] docs/security.md の「認証情報の漏えい」の状態を更新する
 
 ### 07 README（骨組み）
 `README.md`　この時点では見出しだけでいい。中身は最後に埋める。

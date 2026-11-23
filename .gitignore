@@ -1,3 +1,8 @@
+# ===== 秘密情報（絶対にコミットしない）=====
+# 本物の値を書いた secrets.h は除外する。見本の secrets.h.example はコミットする。
+# 先頭に / を付けていないので、どのフォルダに置いた secrets.h も除外される。
+secrets.h
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
