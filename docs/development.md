@@ -18,18 +18,22 @@
 
 ## インストール手順
 
-状態：1と2は導入済み（2026-11-24）。3以降を入れたら、この手順を実際の内容に合わせて直す。
+2026-11-24に Windows 11 で1〜3と5を実施し、ビルドまで確認した。4（USBドライバ）は書き込みのときに確認する。
 
 1. **VS Codeを入れる**：code.visualstudio.com から。✓ 導入済み
 2. **Python 3を入れる**：python.org から。Windowsではインストール画面の「Add Python to PATH」に必ずチェックを入れる。✓ Python 3.13.4 導入済み
-3. **pioarduinoの拡張機能を入れる**：VS Codeの拡張機能（Ctrl+Shift+X）で「pioarduino」を検索し、**「pioarduino IDE」（発行元：pioarduino、ID：`pioarduino.pioarduino-ide`）** をインストールする。確認が出たら発行元を信頼し、Core CLIのインストールにも同意する。アイコンが出なければVS Codeを再起動する。
+3. **pioarduinoの拡張機能を入れる**：VS Codeの拡張機能（Ctrl+Shift+X）で「pioarduino」を検索し、**「pioarduino IDE」（発行元：pioarduino、ID：`pioarduino.pioarduino-ide`）** をインストールする。確認が出たら発行元を信頼し、Core CLIのインストールにも同意する。✓ 導入済み
+   - **入れたあとは、VS Codeを一度閉じて開き直す**。開き直すまで、画面下のバーにビルド（✓）などのボタンが出なかった（[troubleshooting.md](troubleshooting.md) #1）。
    - Marketplaceのページ：https://marketplace.visualstudio.com/items?itemName=pioarduino.pioarduino-ide
    - **公式の「PlatformIO IDE」拡張機能とは同時に入れない**。両方入れると競合する。
-   - **C/C++の拡張機能を別に入れる**：pioarduino IDEはコード補完用の拡張機能を自動では入れない。Microsoftの「C/C++」拡張機能（`ms-vscode.cpptools`）を入れる。
+   - **C/C++の拡張機能を別に入れる**：pioarduino IDEはコード補完用の拡張機能を自動では入れない。Microsoftの「C/C++」拡張機能（`ms-vscode.cpptools`）を入れる。✓ 導入済み
+   - リポジトリの `.vscode/extensions.json` には、pioarduinoが自動で書いた「推奨する拡張機能」の一覧が入っている。別のPCでこのフォルダを開くと、VS Codeが入れるように勧めてくる。
 4. **USBドライバを確認する**：ボードをUSBでつなぎ、PCがシリアルポートとして認識するか確かめる。
    - DevKitC-32EのUSB変換チップは、版によってCP2102N（CP210x）またはCH9102。USB端子の近くのチップの刻印を見て、認識しなければそのドライバを入れる。
    - 認識しないときは、ケーブルが充電専用でないかも疑う。
-5. **リポジトリをクローンしてVS Codeで開く**：pioarduinoが`platformio.ini`を読み込み、プラットフォームとライブラリを自動でダウンロードする（初回は時間がかかる）。
+5. **リポジトリをクローンしてVS Codeで開く**：`platformio.ini`がある階層のフォルダを開く。pioarduinoが`platformio.ini`を読み込み、プラットフォームとライブラリを自動でダウンロードする（初回は時間がかかる）。ダウンロードしたものは、ユーザーフォルダの `.platformio` に保存される。✓ 実施済み
+   - 「このフォルダの作成者を信頼しますか」と聞かれたら「信頼する」を選ぶ。信頼しないと制限モードになり、拡張機能が動かない。
+   - **Gitのメールアドレスを非公開用にする**：コミットには作者のメールアドレスが記録される。GitHubの Settings → Emails で「Keep my email addresses private」を有効にし、表示される `…@users.noreply.github.com` を `git config --global user.email` に設定する（[security.md](security.md)）。
 6. **`include/secrets.h` を作る**：`include/secrets.h.example`をコピーして値を入れる（[../include/secrets.h.example](../include/secrets.h.example)）。
 
 ## フォルダ構成
@@ -128,4 +132,4 @@ VS Codeの画面下のバー、またはpioarduinoのサイドバーから操作
 
 | 日付 | PCのOS | pioarduinoプラットフォーム | ESP32 Arduino core | IRremoteESP8266 | SinricPro | BH1750 | 確認した内容 |
 |---|---|---|---|---|---|---|---|
-| | | | | | | | |
+| 2026-11-24 | Windows 11 | 55.03.313 | 3.3.13（ESP-IDF 5.5.0、GCC 14.4.0、esptool 5.6.0） | 未使用 | 未使用 | 未使用 | 確認用プログラムのビルド成功（ESP32 240MHz、320KB RAM、4MB Flash と認識）。書き込みとシリアル表示は未確認 |
