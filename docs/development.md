@@ -92,6 +92,8 @@ lib_deps =
 2. ビルド（✓）が `SUCCESS` で終わることを確かめる。
 3. ボードをUSBでつなぎ、書き込み（→）をする。
 4. シリアルモニタを開き、次のような表示が出れば成功。
+   - 書き込みのあとにシリアルモニタを開くと、起動直後の数行はもう流れてしまっていて、「動作中 ○ 秒」から表示される。最初から見たいときは、ボードの **ENボタン**（リセット）を1回押す。
+   - 開いたときに出る `Esp32ExceptionDecoder: ROM ELF found…` と `Please build project in debug configuration…` は、異常終了したときの解析機能（`monitor_filters`）の準備ができたという案内で、エラーではない。
 
 ```
 === Infrared Smart Home: 開発環境の確認 ===
@@ -132,4 +134,4 @@ VS Codeの画面下のバー、またはpioarduinoのサイドバーから操作
 
 | 日付 | PCのOS | pioarduinoプラットフォーム | ESP32 Arduino core | IRremoteESP8266 | SinricPro | BH1750 | 確認した内容 |
 |---|---|---|---|---|---|---|---|
-| 2026-11-24 | Windows 11 | 55.03.313 | 3.3.13（ESP-IDF 5.5.0、GCC 14.4.0、esptool 5.6.0） | 未使用 | 未使用 | 未使用 | 確認用プログラムのビルド成功（ESP32 240MHz、320KB RAM、4MB Flash と認識）。書き込みとシリアル表示は未確認 |
+| 2026-11-24 | Windows 11 | 55.03.313 | 3.3.13（ESP-IDF 5.5.0、GCC 14.4.0、esptool 5.6.0） | 未使用 | 未使用 | 未使用 | 確認用プログラムのビルド成功（ESP32 240MHz、320KB RAM、4MB Flash と認識）。2026-11-25 にCOM5へ書き込み、シリアルモニタで「動作中 ○ 秒」の表示を確認 |

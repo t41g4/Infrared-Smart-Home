@@ -14,8 +14,8 @@
 | 04 | 回路図・配線図 | [docs/circuit.md](docs/circuit.md) | 作成済み（組み立て後に配線写真を追加） |
 | 05 | ピンアサイン表 | [docs/pins.md](docs/pins.md) | 作成済み（コードの定数名は実装時に合わせる） |
 | 06 | 秘密情報の管理 | [include/secrets.h.example](include/secrets.h.example) | 完了（本物の secrets.h は各自のPCで作る） |
-| 06b | 開発環境（後から追加） | [docs/development.md](docs/development.md) | ビルド成功（2026-11-24）。書き込みとシリアル表示の確認が残り ← 次はここ |
-| 06c | 動作仕様＋config.h（後から追加） | docs/behavior.md、include/config.h | 未着手（06bが終わったら着手） |
+| 06b | 開発環境（後から追加） | [docs/development.md](docs/development.md) | 完了（2026-11-25 ビルド・書き込み・シリアル表示を確認） |
+| 06c | 動作仕様＋config.h（後から追加） | docs/behavior.md、include/config.h | 未着手 ← 次はここ |
 | 07 | README（骨組み） | README.md | 未着手 |
 | 08 | TODO／Issue | GitHub Issues | 未着手 |
 | 09 | ハマりログ | [docs/troubleshooting.md](docs/troubleshooting.md) | 開始済み（以後継続） |
@@ -92,8 +92,8 @@
 - [x] PCにVS Code、Python、pioarduinoを入れ、インストール手順を実際の内容に合わせて直す（Windows 11、2026-11-24）
 - [x] platformio.ini と確認用プログラム（src/main.cpp）を作る（プラットフォームは 55.03.313＝ESP32 Arduino core 3.3.13 に固定）
 - [x] PCで確認用プログラムをビルドする（2026-11-24 成功）
-- [ ] 書き込みをし、シリアルモニタに文字が出ることを確かめる
-- [ ] 動いたバージョンを development.md の記録表に書く（ビルド時点の内容は記入済み。書き込み後に「確認した内容」を更新する）
+- [x] 書き込みをし、シリアルモニタに文字が出ることを確かめる（2026-11-25、COM5）
+- [x] 動いたバージョンを development.md の記録表に書く
 
 ### 06c 動作仕様＋config.h（後から追加）
 `docs/behavior.md`、`include/config.h`　コードを書く前に、どの状況でどう動くかを決める。06bが終わったら着手する。
