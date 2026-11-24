@@ -10,6 +10,7 @@ flowchart LR
   echo["Amazon Echo"]
   alexa["Alexaクラウド"]
   sinric["Sinric Proクラウド"]
+  ntp["NTPサーバー<br/>ntp.nict.jp"]
   router["Wi-Fiルーター"]
   pc["PC<br/>（開発・信号の読み取り）"]
   remote["既存の照明リモコン"]
@@ -32,6 +33,7 @@ flowchart LR
   alexa -- "Sinric Proスキル" --> sinric
   sinric -- "WebSocket（TLS・HMAC署名）" --> router
   router -- Wi-Fi --> esp
+  esp -. "NTP（時刻の取得）" .-> ntp
   power -- USB --> esp
   pc -. "USB（シリアルモニタ）" .-> esp
 
@@ -39,7 +41,7 @@ flowchart LR
   rx -- GPIO入力 --> esp
   radar -- "OUTピン（GPIO）／UART" --> esp
   lux -- I2C --> esp
-  remote -. "赤外線（信号の読み取り時のみ）" .-> rx
+  remote -. "赤外線（信号の読み取り、普段の操作の受信）" .-> rx
 
   tx -. "赤外線（読み取った信号）" .-> light
   tx -. "赤外線（メーカー規格で組み立て）" .-> ac
@@ -47,15 +49,18 @@ flowchart LR
 
 ## 通信方式
 
+人感センサーの状態は外部（Sinric Pro）には送らない（decisions.md ADR-007）。Sinric Proに登録するのは照明とエアコンの2台。
+
 | 区間 | 方式 |
 |---|---|
 | ユーザー → Echo | 音声 |
 | Echo、スマホ → Alexaクラウド | インターネット |
 | Alexaクラウド → Sinric Proクラウド | Sinric Proスキル（アカウントリンク） |
 | Sinric Proクラウド → ESP32 | WebSocket。ESP32から接続して常時待ち受ける。TLSで暗号化し、命令にはHMAC署名が付く |
+| ESP32 → NTPサーバー | 時刻の取得（UDP）。起動時と1日1回。取れないときは夜間として扱う（decisions.md ADR-008） |
 | PC → ESP32 | USB。プログラムの書き込みと、照明リモコンの信号の読み取りに使う |
 | ESP32 → 赤外線LED | GPIO出力（38kHzで点滅）。トランジスタで電流を増やす |
-| 赤外線受信モジュール → ESP32 | GPIO入力 |
+| 赤外線受信モジュール → ESP32 | GPIO入力。照明の元のリモコンの操作も常に受け取り、状態の更新に使う（behavior.md） |
 | 人感センサー（LD2410C） → ESP32 | 最初はOUTピン（GPIO入力）。詳しく設定するときはUART（256000bps） |
 | 照度センサー（BH1750） → ESP32 | I2C（SDA：GPIO21、SCL：GPIO22）。温湿度計を追加するときは同じ線を共有する |
 | 赤外線LED → 照明・エアコン | 赤外線 |

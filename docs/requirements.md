@@ -25,6 +25,7 @@ Amazon Alexaの音声認識機能と連携させることで、既存の家電�
 - スマホのブラウザから操作できる信号の学習画面（[decisions.md](decisions.md) ADR-002）
 - Sinric Proを、AWSで自作したAlexaスキルに置き換える（[decisions.md](decisions.md) ADR-001）
 - 温湿度計の追加（用途とセンサーの種類は追加するときに決める）
+- 照明の色と明るさの調節（常夜灯から通常に戻すと色と明るさが中間になるため。[behavior.md](behavior.md)）
 
 ## 完成の条件
 - 対象家電の主要操作（電源ON/OFFなど）を、リモコンに触れずに音声だけで行える
