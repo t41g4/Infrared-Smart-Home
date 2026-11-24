@@ -142,6 +142,7 @@
 - リポジトリの一番上をPlatformIOのプロジェクトにする。`secrets.h.example`を`include/`に移した。
 - `.gitignore`から`lib/`の除外を外し、`.pio/`を除外した。
 - 公式のPlatformIOがcore 3.xに対応したら、`platformio.ini`の`platform`の行を書き換えるだけで移れる。インストールするときに、最新の対応状況を確認する。
+- 追記（2026-11-24）：pioarduinoの`stable`が2026-11-19にESP32 Arduino core 4.0.0（61.04.00）へ切り替わった。SinricProとIRremoteESP8266のcore 4対応が未確認のため、プラットフォームをcore 3系の最新版55.03.313（core 3.3.13）に固定した。両ライブラリがcore 4に対応したことを確認できたら、移行を検討する。
 
 ---
 

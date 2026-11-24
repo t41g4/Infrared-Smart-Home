@@ -10,7 +10,7 @@
 |---|---|
 | エディタ | VS Code |
 | 開発環境 | **pioarduino**（PlatformIOの派生版。VS Codeの拡張機能） |
-| フレームワーク | Arduino（ESP32 Arduino core 3.x） |
+| フレームワーク | Arduino（ESP32 Arduino core **3.3.13**。pioarduinoプラットフォーム 55.03.313 に固定） |
 | ボード | ESP32-DevKitC-32E → PlatformIOのボード名は `esp32dev` |
 | シリアルモニタ | 115200bps |
 
@@ -18,12 +18,14 @@
 
 ## インストール手順
 
-まだPCに入っていないので、入れたらこの手順を実際の内容に合わせて直す。
+状態：1と2は導入済み（2026-11-24）。3以降を入れたら、この手順を実際の内容に合わせて直す。
 
-1. **VS Codeを入れる**：code.visualstudio.com から。
-2. **Python 3を入れる**：python.org から。Windowsではインストール画面の「Add Python to PATH」に必ずチェックを入れる。
-3. **pioarduinoの拡張機能を入れる**：VS Codeの拡張機能（Ctrl+Shift+X）で「pioarduino」を検索してインストールする。確認が出たら発行元を信頼し、Core CLIのインストールにも同意する。アイコンが出なければVS Codeを再起動する。
+1. **VS Codeを入れる**：code.visualstudio.com から。✓ 導入済み
+2. **Python 3を入れる**：python.org から。Windowsではインストール画面の「Add Python to PATH」に必ずチェックを入れる。✓ Python 3.13.4 導入済み
+3. **pioarduinoの拡張機能を入れる**：VS Codeの拡張機能（Ctrl+Shift+X）で「pioarduino」を検索し、**「pioarduino IDE」（発行元：pioarduino、ID：`pioarduino.pioarduino-ide`）** をインストールする。確認が出たら発行元を信頼し、Core CLIのインストールにも同意する。アイコンが出なければVS Codeを再起動する。
+   - Marketplaceのページ：https://marketplace.visualstudio.com/items?itemName=pioarduino.pioarduino-ide
    - **公式の「PlatformIO IDE」拡張機能とは同時に入れない**。両方入れると競合する。
+   - **C/C++の拡張機能を別に入れる**：pioarduino IDEはコード補完用の拡張機能を自動では入れない。Microsoftの「C/C++」拡張機能（`ms-vscode.cpptools`）を入れる。
 4. **USBドライバを確認する**：ボードをUSBでつなぎ、PCがシリアルポートとして認識するか確かめる。
    - DevKitC-32EのUSB変換チップは、版によってCP2102N（CP210x）またはCH9102。USB端子の近くのチップの刻印を見て、認識しなければそのドライバを入れる。
    - 認識しないときは、ケーブルが充電専用でないかも疑う。
@@ -48,15 +50,14 @@ Infrared-Smart-Home/
 └── .pio/                 … ビルド結果とダウンロードしたライブラリ（Gitに入れない）
 ```
 
-## platformio.ini（予定）
+## platformio.ini
 
-コードを書き始めるときに、この内容で作る。
+リポジトリの [platformio.ini](../platformio.ini) が正本。主な内容は次のとおり。
 
 ```ini
 [env:esp32dev]
-; pioarduino のESP32用プラットフォーム（ESP32 Arduino core 3.x）
-; 最初は stable を使い、動作を確認できたら、そのときのバージョン番号入りのURLに書き換えて固定する
-platform = https://github.com/pioarduino/platform-espressif32/releases/download/stable/platform-espressif32.zip
+; pioarduino のESP32用プラットフォーム 55.03.313（ESP32 Arduino core 3.3.13）に固定
+platform = https://github.com/pioarduino/platform-espressif32/releases/download/55.03.313/platform-espressif32.zip
 board = esp32dev
 framework = arduino
 
@@ -64,16 +65,42 @@ monitor_speed = 115200
 monitor_filters = esp32_exception_decoder   ; 異常終了したとき、どこで止まったかを表示する
 upload_speed = 921600                       ; 書き込みに失敗するときは 115200 に下げる
 
+; ライブラリは、使うコードを書くときに先頭の ; を外して有効にする
 lib_deps =
-    crankyoldgit/IRremoteESP8266 @ ^2.9.0   ; 2.9.0 から ESP32 core 3.x に対応
-    sinricpro/SinricPro                     ; 初回ビルドで入ったバージョンを確認して固定する
-    claws/BH1750 @ ^1.3.0
-    ; LD2410C を UART で使うときに追加：ncmreynolds/ld2410
+;    crankyoldgit/IRremoteESP8266 @ ^2.9.0   ; 2.9.0 から ESP32 core 3.x に対応
+;    sinricpro/SinricPro                     ; 初回ビルドで入ったバージョンを確認して固定する
+;    claws/BH1750 @ ^1.3.0
+;    ncmreynolds/ld2410                      ; LD2410C を UART で使うときに追加
 ```
+
+- **プラットフォームを固定している理由**：URLの `stable` は「その時点の最新版」を指すので、ある日突然中身が変わる。実際に `stable` は2026-11-19に ESP32 Arduino core **4.0.0**（61.04.00）へ切り替わった。SinricProとIRremoteESP8266がcore 4で動くかはまだ確認できていないため、core 3系の最新版（55.03.313、2026-11-17公開）に固定している。
+- 確認用の段階では、ライブラリはすべて無効にしてある。環境そのものに問題がないことを先に確かめるため。
 
 - `lib_deps` に書いたライブラリは、ビルド時に自動でダウンロードされる。手で入れる必要はない。
 - SinricProに必要なArduinoJsonとWebSocketsは、SinricProと一緒に自動で入る。
 - `^2.9.0` は「2.9.0以上、3.0.0未満」という意味。大きな変更（メジャーバージョンの更新）が勝手に入るのを防ぐ。
+
+## 初回の動作確認（06b）
+
+リポジトリの [src/main.cpp](../src/main.cpp) は、開発環境を確かめるだけのプログラム。ライブラリも `secrets.h` も使わない。
+
+1. VS Codeでリポジトリのフォルダを開く。初回はプラットフォームとツールのダウンロードに時間がかかる（数百MB）。
+2. ビルド（✓）が `SUCCESS` で終わることを確かめる。
+3. ボードをUSBでつなぎ、書き込み（→）をする。
+4. シリアルモニタを開き、次のような表示が出れば成功。
+
+```
+=== Infrared Smart Home: 開発環境の確認 ===
+ESP32 Arduino core: 3.3.13
+ESP-IDF: v5.5.x
+チップ: ESP32-D0WD-V3 rev3, CPU 240 MHz, フラッシュ 4 MB
+動作中 0 秒
+動作中 1 秒
+```
+
+5. 表示されたバージョンと、`pio pkg list` の結果を、下の「動作を確認したバージョンの記録」に書く。
+
+チップ名、リビジョン、ESP-IDFの細かい番号は、ボードの個体やプラットフォームによって変わる。
 
 ## よく使う操作
 

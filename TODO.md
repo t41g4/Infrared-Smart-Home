@@ -14,13 +14,16 @@
 | 04 | 回路図・配線図 | [docs/circuit.md](docs/circuit.md) | 作成済み（組み立て後に配線写真を追加） |
 | 05 | ピンアサイン表 | [docs/pins.md](docs/pins.md) | 作成済み（コードの定数名は実装時に合わせる） |
 | 06 | 秘密情報の管理 | [include/secrets.h.example](include/secrets.h.example) | 完了（本物の secrets.h は各自のPCで作る） |
-| 06b | 開発環境（後から追加） | [docs/development.md](docs/development.md) | 書類は作成済み。PCへのインストールと初回ビルドが残り ← 次はここ |
+| 06b | 開発環境（後から追加） | [docs/development.md](docs/development.md) | platformio.ini と確認用プログラムは作成済み。PCへのインストールと初回ビルドが残り ← 次はここ |
+| 06c | 動作仕様＋config.h（後から追加） | docs/behavior.md、include/config.h | 未着手（06bが終わったら着手） |
 | 07 | README（骨組み） | README.md | 未着手 |
 | 08 | TODO／Issue | GitHub Issues | 未着手 |
 | 09 | ハマりログ | docs/troubleshooting.md | 未着手 |
+| 09b | 部品ごとの動作確認（後から追加） | docs/test-checklist.md（前半） | 未着手 |
 | 10 | 赤外線コード一覧 | docs/ir-codes.md | 未着手 |
-| 11 | 設計判断メモ（ADR） | [docs/decisions.md](docs/decisions.md) | 継続中（ADR-001〜004） |
-| 12 | 動作確認チェックリスト | docs/test-checklist.md | 未着手 |
+| 10b | 外部サービスの設定記録（後から追加） | docs/cloud-setup.md | 未着手 |
+| 11 | 設計判断メモ（ADR） | [docs/decisions.md](docs/decisions.md) | 継続中（ADR-001〜005） |
+| 12 | 動作確認チェックリスト（総合確認） | docs/test-checklist.md（後半） | 未着手 |
 | 13 | README（完成） | README.md | 未着手 |
 | 14 | 既知の問題・CHANGELOG | CHANGELOG.md | 未着手 |
 | 15 | LICENSE | LICENSE | 公開する場合のみ |
@@ -87,8 +90,19 @@
 - [x] docs/development.md を書く（インストール手順、フォルダ構成、platformio.ini の予定、バージョン記録表）
 - [x] .gitignore を PlatformIO 用に直す（.pio/ を除外、lib/ の除外を外す）
 - [ ] PCにVS Code、Python、pioarduinoを入れ、インストール手順を実際の内容に合わせて直す
-- [ ] platformio.ini を作り、空のプログラムでビルドと書き込みを確認する
-- [ ] 動いたバージョンを development.md の記録表に書き、platformio.ini のバージョンを固定する
+- [x] platformio.ini と確認用プログラム（src/main.cpp）を作る（プラットフォームは 55.03.313＝ESP32 Arduino core 3.3.13 に固定）
+- [ ] PCで確認用プログラムをビルド・書き込みし、シリアルモニタに文字が出ることを確かめる
+- [ ] 動いたバージョンを development.md の記録表に書く
+
+### 06c 動作仕様＋config.h（後から追加）
+`docs/behavior.md`、`include/config.h`　コードを書く前に、どの状況でどう動くかを決める。06bが終わったら着手する。
+
+- [ ] 照明のリモコンのボタンの種類を確認する（ON/OFFが1つのボタンか、全灯・常夜灯・消灯などに分かれているか）
+- [ ] 状態遷移図を書く（在室・不在、照明のON/OFF）
+- [ ] 手動操作（音声・元のリモコン）と自動制御が衝突したときの動きを決める
+- [ ] 赤外線が一方通行で、実際の状態とずれることへの対処を決める
+- [ ] 人感センサーの状態をSinric Proに送るかを決める（security.md「在室情報の外部送信」）
+- [ ] しきい値と時間の初期値を include/config.h に書く（暗いと判断する照度、不在と判断するまでの時間など）
 
 ### 07 README（骨組み）
 `README.md`　この時点では見出しだけでいい。中身は最後に埋める。
@@ -108,6 +122,12 @@ GitHub Issues　要件メモのMVPを作業単位に分ける。
 - [ ] テンプレートを用意する（症状／原因／解決／参考）
 - [ ] 最初の1件を書く
 
+### 09b 部品ごとの動作確認（後から追加）
+`docs/test-checklist.md`（前半：単体確認）　組み立てたあと、部品を1つずつつないで確かめる。全部つないでから動かないと原因を絞り込めない。
+
+- [ ] 確認の順番と合格条件を書く（5V・3.3Vの電圧 → 赤外線LEDの点滅（スマホのカメラ） → 赤外線受信（IRrecvDumpV2） → 赤外線送信 → LD2410CのOUT → BH1750（I2Cで0x23が見つかるか） → Wi-Fi接続 → Sinric Pro接続）
+- [ ] 1つずつつないで確認し、結果と日付を記録する
+
 ## Phase 3 機能開発中
 
 ### 10 赤外線コード一覧（あると助かる）
@@ -119,6 +139,14 @@ GitHub Issues　要件メモのMVPを作業単位に分ける。
 - [ ] 照明のボタンごとの信号データを記録する
 - [ ] 取得方法（シリアルモニタでの読み取り手順）を書く
 
+### 10b 外部サービスの設定記録（後から追加）
+`docs/cloud-setup.md`　コードの外にある設定を、作り直せるように残す。Sinric Proを設定するときに書く。
+
+- [ ] Sinric Proに登録した機器の種類と名前（照明、エアコン、人感センサー）
+- [ ] Alexaで呼ぶ名前と、AlexaアプリでSinric Proスキルを有効にする手順
+- [ ] Alexaアプリで作った定型アクション
+- [ ] Sinric Proのローカル制御を無効にしたか（security.md）
+
 ### 11 設計判断メモ（簡易ADR）（あると助かる）
 `docs/decisions.md`　「AとBで迷った」が起きたときだけ書く。
 
@@ -128,8 +156,8 @@ GitHub Issues　要件メモのMVPを作業単位に分ける。
 
 ## Phase 4 仕上げ
 
-### 12 動作確認チェックリスト（あると助かる）
-`docs/test-checklist.md`　改造するたびに同じ確認を繰り返せるようにする。
+### 12 動作確認チェックリスト（総合確認）（あると助かる）
+`docs/test-checklist.md`（後半：総合確認）　改造するたびに同じ確認を繰り返せるようにする。前半の単体確認は09b。
 
 - [ ] 音声で、すべての対象家電が反応するか
 - [ ] 人感センサー：不在が続いたら照明が消えるか。じっと座っていても消えないか
