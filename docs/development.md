@@ -134,4 +134,4 @@ VS Codeの画面下のバー、またはpioarduinoのサイドバーから操作
 
 | 日付 | PCのOS | pioarduinoプラットフォーム | ESP32 Arduino core | IRremoteESP8266 | SinricPro | BH1750 | 確認した内容 |
 |---|---|---|---|---|---|---|---|
-| 2026-11-24 | Windows 11 | 55.03.313 | 3.3.13（ESP-IDF 5.5.0、GCC 14.4.0、esptool 5.6.0） | 未使用 | 未使用 | 未使用 | 確認用プログラムのビルド成功（ESP32 240MHz、320KB RAM、4MB Flash と認識）。2026-11-25 にCOM5へ書き込み、シリアルモニタで「動作中 ○ 秒」の表示を確認 |
+| 2026-11-24 | Windows 11 | 55.03.313 | 3.3.13（ESP-IDF 5.5.0、GCC 14.4.0、esptool 5.6.0） | 未使用 | 未使用 | 未使用 | 確認用プログラムのビルド成功（ESP32 240MHz、320KB RAM、4MB Flash と認識）。2026-11-25 にCOM5へ書き込み、シリアル表示を確認。表示：ESP-IDF v5.5.6-436-ga45de8ccca1、チップ ESP32-D0WD-V3 rev301（v3.1）、CPU 240MHz、フラッシュ 4MB |
