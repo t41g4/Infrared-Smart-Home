@@ -16,8 +16,8 @@
 | 06 | 秘密情報の管理 | [include/secrets.h.example](include/secrets.h.example) | 完了（本物の secrets.h は各自のPCで作る） |
 | 06b | 開発環境（後から追加） | [docs/development.md](docs/development.md) | 完了（2026-11-25 ビルド・書き込み・シリアル表示を確認） |
 | 06c | 動作仕様＋config.h（後から追加） | [docs/behavior.md](docs/behavior.md)、[include/config.h](include/config.h) | 完了（2026-11-25） |
-| 07 | README（骨組み） | README.md | 未着手 ← 次はここ |
-| 08 | TODO／Issue | GitHub Issues | 未着手 |
+| 07 | README（骨組み） | [README.md](README.md)、[README.en.md](README.en.md) | 完了（2026-11-25、日本語・英語） |
+| 08 | TODO／Issue | GitHub Issues | 未着手 ← 次はここ |
 | 09 | ハマりログ | [docs/troubleshooting.md](docs/troubleshooting.md) | 開始済み（以後継続） |
 | 09b | 部品ごとの動作確認（後から追加） | docs/test-checklist.md（前半） | 未着手 |
 | 10 | 赤外線コード一覧 | docs/ir-codes.md | 未着手 |
@@ -106,10 +106,12 @@
 - [x] しきい値と時間の初期値を include/config.h に書く
 
 ### 07 README（骨組み）
-`README.md`　この時点では見出しだけでいい。中身は最後に埋める。
+`README.md`（日本語）、`README.en.md`（英語）　この時点では見出しだけでいい。中身は最後に埋める。
+作品として見せる相手を主な読み手にする。詳しい内容は docs/ に任せ、README は入口として各書類へ案内する。
 
-- [ ] 概要を1行で書く
-- [ ] 見出しを用意する（必要なもの／セットアップ／使い方）
+- [x] 概要を1行で書く
+- [x] 見出しを用意する（概要、現在の状態、ポイント、構成、使用技術、できること、必要なもの、セットアップ、使い方、書類の一覧、既知の制限、セキュリティ、ライセンス）
+- [x] 英語版を用意する
 
 ### 08 TODO／Issue
 GitHub Issues　要件メモのMVPを作業単位に分ける。
@@ -173,7 +175,7 @@ GitHub Issues　要件メモのMVPを作業単位に分ける。
 - [ ] 電源を入れ直しても正しく動くか
 
 ### 13 README（完成）
-`README.md`　骨組みの中身を埋める。
+`README.md`、`README.en.md`　骨組みの中身を埋める。日本語と英語の両方を同じ内容に揃える。
 
 - [ ] セットアップ手順を書き、実際にゼロからやり直して確かめる
 - [ ] 使い方に実物の写真を入れる
