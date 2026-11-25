@@ -66,7 +66,9 @@ void loop() {
   }
 
   // checks/ir_send/main.cpp の kCodes に貼るための1行（照明など、値で送れる信号のとき）
-  if (results.decode_type != decode_type_t::UNKNOWN && !hasACState(results.decode_type)) {
+  if (results.repeat) {
+    Serial.println("ir_send 用：長押ししたときの繰り返しの信号なので使わない。ボタンは短く押す");
+  } else if (results.decode_type != decode_type_t::UNKNOWN && !hasACState(results.decode_type)) {
     Serial.printf("ir_send 用：{\"ボタン名\", decode_type_t::%s, 0x%s, %u, nullptr, 0},\n",
                   typeToString(results.decode_type).c_str(),
                   uint64ToString(results.value, 16).c_str(), results.bits);
