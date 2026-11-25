@@ -17,9 +17,9 @@
 | 06b | 開発環境（後から追加） | [docs/development.md](docs/development.md) | 完了（2026-11-25 ビルド・書き込み・シリアル表示を確認） |
 | 06c | 動作仕様＋config.h（後から追加） | [docs/behavior.md](docs/behavior.md)、[include/config.h](include/config.h) | 完了（2026-11-25） |
 | 07 | README（骨組み） | [README.md](README.md)、[README.en.md](README.en.md) | 完了（2026-11-25、日本語・英語） |
-| 08 | TODO／Issue | GitHub Issues | 未着手 ← 次はここ |
+| 08 | TODO／Issue | [GitHub Issues](https://github.com/t41g4/Infrared-Smart-Home/issues)（#2〜#17、マイルストーン MVP） | 完了（2026-11-25） |
 | 09 | ハマりログ | [docs/troubleshooting.md](docs/troubleshooting.md) | 開始済み（以後継続） |
-| 09b | 部品ごとの動作確認（後から追加） | docs/test-checklist.md（前半） | 未着手 |
+| 09b | 部品ごとの動作確認（後から追加） | docs/test-checklist.md（前半） | 未着手 ← 次はここ（Issue #2〜#6） |
 | 10 | 赤外線コード一覧 | docs/ir-codes.md | 未着手 |
 | 10b | 外部サービスの設定記録（後から追加） | docs/cloud-setup.md | 未着手 |
 | 11 | 設計判断メモ（ADR） | [docs/decisions.md](docs/decisions.md) | 継続中（ADR-001〜008） |
@@ -116,8 +116,17 @@
 ### 08 TODO／Issue
 GitHub Issues　要件メモのMVPを作業単位に分ける。
 
-- [ ] MVPの各項目をIssueに分解する
-- [ ] ラベルを作る（feature / bug / docs）
+**役割の分け方**：TODO.md は**書類**を作る順番と進み具合、GitHub Issues は**プログラムと実機**の作業と不具合を管理する。不具合は1件ごとに `bug` のIssueを立て、直したコミットに `Closes #番号` を書いて閉じる。
+
+- [x] MVPの各項目をIssueに分解する（#2〜#17 の16件、マイルストーン「MVP」）
+- [x] ラベルを作る（feature / bug / docs）
+- [x] GitHub Projects のボードを作る（Item closed・Auto-add を有効）
+
+| Issue | 内容 | 関係するTODO |
+|---|---|---|
+| #2〜#6 | 実機の準備（回路、リモコンの読み取り、赤外線送信、LD2410C、BH1750） | 04、09b、10 |
+| #7〜#13 | プログラム（Wi-Fi・NTP、信号の送信、リモコンの受信、状態管理、自動点灯・消灯、夜間、Sinric Pro、エアコン） | — |
+| #14〜#17 | Alexaの設定、総合確認、1週間の連続運用 | 10b、12、13 |
 
 ### 09 ハマりログ（ここから継続）
 `docs/troubleshooting.md`　ファイルだけ先に作っておき、詰まるたびに書き足す。
