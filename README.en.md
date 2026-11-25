@@ -98,6 +98,7 @@ See [docs/behavior.md](docs/behavior.md) (Japanese) for the full rules.
 | [docs/circuit.md](docs/circuit.md) | Schematic and wiring |
 | [docs/pins.md](docs/pins.md) | ESP32 pin assignments |
 | [docs/development.md](docs/development.md) | Development environment setup and verified versions |
+| [docs/test-checklist.md](docs/test-checklist.md) | Test checklist: order, pass criteria and results of the per-part checks |
 | [docs/troubleshooting.md](docs/troubleshooting.md) | Troubleshooting log |
 | [TODO.md](TODO.md) | Progress of documents and tasks |
 

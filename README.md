@@ -96,6 +96,7 @@ flowchart LR
 | [docs/circuit.md](docs/circuit.md) | 回路図・配線図 |
 | [docs/pins.md](docs/pins.md) | ESP32のピンの割り当て |
 | [docs/development.md](docs/development.md) | 開発環境の作り方と、動作を確認したバージョン |
+| [docs/test-checklist.md](docs/test-checklist.md) | 動作確認チェックリスト：部品ごとの確認の順番、合格条件、記録 |
 | [docs/troubleshooting.md](docs/troubleshooting.md) | ハマりログ：詰まったことと解決方法 |
 | [TODO.md](TODO.md) | 書類と作業の進み具合 |
 
