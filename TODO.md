@@ -19,11 +19,11 @@
 | 07 | README（骨組み） | [README.md](README.md)、[README.en.md](README.en.md) | 完了（2026-11-25、日本語・英語） |
 | 08 | TODO／Issue | [GitHub Issues](https://github.com/t41g4/Infrared-Smart-Home/issues)（#2〜#17、マイルストーン MVP） | 完了（2026-11-25） |
 | 09 | ハマりログ | [docs/troubleshooting.md](docs/troubleshooting.md) | 開始済み（以後継続） |
-| 09b | 部品ごとの動作確認（後から追加） | docs/test-checklist.md（前半） | 未着手 ← 次はここ（Issue #2〜#6） |
+| 09b | 部品ごとの動作確認（後から追加） | [docs/test-checklist.md](docs/test-checklist.md)（前半）、[checks/](checks/) | 作成済み（2026-11-26、順番・合格条件・記録欄と確認用プログラム）。確認は未実施 ← 次はここ（Issue #2〜#7） |
 | 10 | 赤外線コード一覧 | docs/ir-codes.md | 未着手 |
 | 10b | 外部サービスの設定記録（後から追加） | docs/cloud-setup.md | 未着手 |
 | 11 | 設計判断メモ（ADR） | [docs/decisions.md](docs/decisions.md) | 継続中（ADR-001〜008） |
-| 12 | 動作確認チェックリスト（総合確認） | docs/test-checklist.md（後半） | 未着手 |
+| 12 | 動作確認チェックリスト（総合確認） | [docs/test-checklist.md](docs/test-checklist.md)（後半） | 未着手 |
 | 13 | README（完成） | README.md | 未着手 |
 | 14 | 既知の問題・CHANGELOG | CHANGELOG.md | 未着手 |
 | 15 | LICENSE | LICENSE | 公開する場合のみ |
@@ -137,7 +137,8 @@ GitHub Issues　要件メモのMVPを作業単位に分ける。
 ### 09b 部品ごとの動作確認（後から追加）
 `docs/test-checklist.md`（前半：単体確認）　組み立てたあと、部品を1つずつつないで確かめる。全部つないでから動かないと原因を絞り込めない。
 
-- [ ] 確認の順番と合格条件を書く（5V・3.3Vの電圧 → 赤外線LEDの点滅（スマホのカメラ） → 赤外線受信（IRrecvDumpV2） → 赤外線送信 → LD2410CのOUT → BH1750（I2Cで0x23が見つかるか） → Wi-Fi接続 → Sinric Pro接続）
+- [x] 確認の順番と合格条件を書く（電源 → 赤外線受信 → 赤外線LEDの点滅 → 赤外線送信 → BH1750 → LD2410C → Wi-Fiと時刻 → Sinric Pro。受信を送信より先にして、送信の確認に受信モジュールを使う）
+- [x] 部品ごとの確認用プログラムを作る（`checks/`、platformio.ini の `check_○○` 環境。2026-11-26）
 - [ ] 1つずつつないで確認し、結果と日付を記録する
 - [ ] 赤外線：点灯 → 全灯 を続けて送る間隔（config.h の kIrCommandGapMs）が足りているか。自分が送った信号を受信してしまわないか
 - [ ] 人感センサー：部屋の四隅で検知できるか、椅子で30分じっとしていても在室が続くか、ベッドで1時間横になったときに何回見失うか

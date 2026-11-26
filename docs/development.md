@@ -35,6 +35,7 @@
    - 「このフォルダの作成者を信頼しますか」と聞かれたら「信頼する」を選ぶ。信頼しないと制限モードになり、拡張機能が動かない。
    - **Gitのメールアドレスを非公開用にする**：コミットには作者のメールアドレスが記録される。GitHubの Settings → Emails で「Keep my email addresses private」を有効にし、表示される `…@users.noreply.github.com` を `git config --global user.email` に設定する（[security.md](security.md)）。
 6. **`include/secrets.h` を作る**：`include/secrets.h.example`をコピーして値を入れる（[../include/secrets.h.example](../include/secrets.h.example)）。
+   - Wi-Fiの確認用プログラム（`check_wifi`）だけを動かすときは、Wi-Fiの2行を埋めればよい。Sinric Proの値が空でもビルドできる（`platformio.ini` の `SECRETS_WIFI_ONLY`）。
 
 ## フォルダ構成
 
@@ -45,10 +46,17 @@ Infrared-Smart-Home/
 ├── platformio.ini        … ビルド設定（プラットフォーム、ボード、ライブラリのバージョン）
 ├── src/
 │   └── main.cpp          … プログラム本体
+├── checks/               … 部品ごとの確認用プログラム（下の「部品ごとの確認用プログラム」）
+│   ├── ir_recv/main.cpp  … 赤外線受信
+│   ├── ir_blink/main.cpp … 赤外線LEDの点滅
+│   ├── ir_send/main.cpp  … 赤外線送信
+│   ├── bh1750/main.cpp   … 照度センサー
+│   ├── ld2410c/main.cpp  … 人感センサー
+│   └── wifi/main.cpp     … Wi-Fiと時刻
 ├── include/
 │   ├── secrets.h         … 本物の秘密情報（Gitに入れない）
 │   ├── secrets.h.example … 秘密情報の見本（Gitに入れる）
-│   └── config.h          … 秘密ではない設定：照度のしきい値、不在判定の時間など（Gitに入れる、作成予定）
+│   └── config.h          … 秘密ではない設定：ピン番号、照度のしきい値、不在判定の時間など（Gitに入れる）
 ├── lib/                  … 自作のライブラリを置く場所（必要になったら）
 ├── docs/                 … 書類
 └── .pio/                 … ビルド結果とダウンロードしたライブラリ（Gitに入れない）
@@ -59,7 +67,10 @@ Infrared-Smart-Home/
 リポジトリの [platformio.ini](../platformio.ini) が正本。主な内容は次のとおり。
 
 ```ini
-[env:esp32dev]
+[platformio]
+default_envs = esp32dev          ; ✓ や → で環境を選んでいないときに使う環境
+
+[env]                            ; すべての環境に共通する設定
 ; pioarduino のESP32用プラットフォーム 55.03.313（ESP32 Arduino core 3.3.13）に固定
 platform = https://github.com/pioarduino/platform-espressif32/releases/download/55.03.313/platform-espressif32.zip
 board = esp32dev
@@ -69,20 +80,49 @@ monitor_speed = 115200
 monitor_filters = esp32_exception_decoder   ; 異常終了したとき、どこで止まったかを表示する
 upload_speed = 921600                       ; 書き込みに失敗するときは 115200 に下げる
 
+[env:esp32dev]                   ; 本番のプログラム（src/）
 ; ライブラリは、使うコードを書くときに先頭の ; を外して有効にする
 lib_deps =
 ;    crankyoldgit/IRremoteESP8266 @ ^2.9.0   ; 2.9.0 から ESP32 core 3.x に対応
 ;    sinricpro/SinricPro                     ; 初回ビルドで入ったバージョンを確認して固定する
 ;    claws/BH1750 @ ^1.3.0
 ;    ncmreynolds/ld2410                      ; LD2410C を UART で使うときに追加
+
+[env:check_ir_recv]              ; 確認用プログラムの環境（ほかの check_○○ も同じ形）
+build_src_filter = +<../checks/ir_recv/>
+lib_deps = crankyoldgit/IRremoteESP8266 @ ^2.9.0
 ```
 
 - **プラットフォームを固定している理由**：URLの `stable` は「その時点の最新版」を指すので、ある日突然中身が変わる。実際に `stable` は2026-11-19に ESP32 Arduino core **4.0.0**（61.04.00）へ切り替わった。SinricProとIRremoteESP8266がcore 4で動くかはまだ確認できていないため、core 3系の最新版（55.03.313、2026-11-17公開）に固定している。
-- 確認用の段階では、ライブラリはすべて無効にしてある。環境そのものに問題がないことを先に確かめるため。
+- 本番の `esp32dev` では、ライブラリはまだすべて無効にしてある。環境そのものに問題がないことを先に確かめるため。確認用プログラムの環境では、それぞれ必要なライブラリだけを有効にしている。
 
 - `lib_deps` に書いたライブラリは、ビルド時に自動でダウンロードされる。手で入れる必要はない。
 - SinricProに必要なArduinoJsonとWebSocketsは、SinricProと一緒に自動で入る。
 - `^2.9.0` は「2.9.0以上、3.0.0未満」という意味。大きな変更（メジャーバージョンの更新）が勝手に入るのを防ぐ。
+
+## 部品ごとの確認用プログラム（checks/）
+
+部品を1つずつつないで確かめるための小さなプログラム。本番のプログラム（`src/main.cpp`）を書き換えずに済むよう、`checks/` に部品ごとのフォルダを分けて置いている。手順と合格条件は [test-checklist.md](test-checklist.md)。
+
+**しくみ**
+
+- `platformio.ini` の `[env:○○]` の1つ1つを「環境」と呼ぶ。環境は「どのコードを、どのライブラリと一緒にビルドするか」の組み合わせ。
+- 本番の `esp32dev` は `src/` をビルドする。確認用の `check_○○` は、`build_src_filter` で `src/` のかわりに `checks/○○/` だけをビルドする。
+- 共通の設定（プラットフォーム、ボード、シリアルモニタの速さなど）は `[env]` に1回だけ書き、各環境が引き継ぐ。
+- `include/`（`config.h`、`secrets.h`）はすべての環境から使える。ピン番号は確認用プログラムも `config.h` の定数を使うので、ピンを変えたときに直すのは1か所で済む。
+- ESP32に入るプログラムは常に1つだけ。`check_ir_recv` を書き込めば受信の確認用プログラムに、`esp32dev` を書き込めば本番のプログラムに置き換わる。
+
+**動かし方**
+
+- VS Code：pioarduinoのサイドバーの「PROJECT TASKS」で環境の名前を開き、「Upload and Monitor」を押す。または、画面下のバーにある環境の表示（`Default` や `env:esp32dev`）をクリックして環境を選んでから、✓ や → を押す。
+- ターミナル：`pio run -e check_ir_recv -t upload -t monitor`（`-e` のあとに環境の名前）
+- `default_envs = esp32dev` にしてあるので、環境を選ばずに ✓ を押したときは本番のプログラムだけがビルドされる。
+
+**確認用プログラムを足すとき**
+
+1. `checks/` に新しいフォルダを作り、`main.cpp` を置く。
+2. `platformio.ini` に `[env:check_○○]` を足し、`build_src_filter = +<../checks/○○/>` と、必要なら `lib_deps` を書く。ライブラリのバージョン指定は本番の `esp32dev` と揃える。
+3. [test-checklist.md](test-checklist.md) の表に足す。
 
 ## 初回の動作確認（06b）
 
