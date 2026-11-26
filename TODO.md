@@ -19,7 +19,7 @@
 | 07 | README（骨組み） | [README.md](README.md)、[README.en.md](README.en.md) | 完了（2026-11-25、日本語・英語） |
 | 08 | TODO／Issue | [GitHub Issues](https://github.com/t41g4/Infrared-Smart-Home/issues)（#2〜#17、マイルストーン MVP） | 完了（2026-11-25） |
 | 09 | ハマりログ | [docs/troubleshooting.md](docs/troubleshooting.md) | 開始済み（以後継続） |
-| 09b | 部品ごとの動作確認（後から追加） | [docs/test-checklist.md](docs/test-checklist.md)（前半）、[checks/](checks/) | 作成済み（2026-11-26、順番・合格条件・記録欄と確認用プログラム）。確認は未実施 ← 次はここ（Issue #2〜#7） |
+| 09b | 部品ごとの動作確認（後から追加） | [docs/test-checklist.md](docs/test-checklist.md)（前半）、[checks/](checks/) | 作成済み（2026-11-26、順番・合格条件・記録欄と確認用プログラム）。確認中：1. 電源は合格（2026-11-26） ← 次はここ（2. 赤外線受信、Issue #3） |
 | 10 | 赤外線コード一覧 | docs/ir-codes.md | 未着手 |
 | 10b | 外部サービスの設定記録（後から追加） | docs/cloud-setup.md | 未着手 |
 | 11 | 設計判断メモ（ADR） | [docs/decisions.md](docs/decisions.md) | 継続中（ADR-001〜008） |
