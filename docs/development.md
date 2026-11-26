@@ -47,6 +47,7 @@ Infrared-Smart-Home/
 ├── src/
 │   └── main.cpp          … プログラム本体
 ├── checks/               … 部品ごとの確認用プログラム（下の「部品ごとの確認用プログラム」）
+│   ├── power/main.cpp    … 電源レールの電圧（テスターがないとき）
 │   ├── ir_recv/main.cpp  … 赤外線受信
 │   ├── ir_blink/main.cpp … 赤外線LEDの点滅
 │   ├── ir_send/main.cpp  … 赤外線送信
